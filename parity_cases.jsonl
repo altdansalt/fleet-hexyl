@@ -1,0 +1,4 @@
+{"label":"version output","args":["--version"]}
+{"label":"stdin plain hex","args":["--plain","--color=never"],"stdin":"abc"}
+{"label":"ascii fixture length","args":["--color=never","--length=4","tests/examples/ascii"]}
+{"label":"completion command","args":["--completion","bash"]}

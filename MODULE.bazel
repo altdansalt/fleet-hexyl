@@ -1,0 +1,520 @@
+module(
+    name = "hexyl",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "hello_build", version = "0.1.0")
+git_override(
+    module_name = "hello_build",
+    remote = "https://github.com/altdansalt/hello-build.git",
+    commit = "f32049b8fc88ebba215189981cd396ed354bb38f",
+)
+
+bazel_dep(name = "rules_rust", version = "0.70.0")
+bazel_dep(name = "rules_shell", version = "0.6.1")
+
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_archive(
+    name = "hexyl_src",
+    build_file = "//:hexyl.BUILD.bazel",
+    sha256 = "72fa17397ad187eec6b295d02c7caabbb209a6e0d5706187b8a599bd5df8615e",
+    strip_prefix = "hexyl-0.17.0",
+    url = "https://github.com/sharkdp/hexyl/archive/refs/tags/v0.17.0.tar.gz",
+)
+
+rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
+rust.toolchain(
+    edition = "2021",
+    versions = ["1.88.0"],
+)
+use_repo(
+    rust,
+    "rust_linux_x86_64__x86_64-unknown-linux-gnu__stable_tools",
+    "rust_toolchains",
+)
+
+register_toolchains("@rust_toolchains//:all")
+
+crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
+# Generated crate_universe vendor annotations.
+crate.annotation(
+    crate = "aho-corasick",
+    version = "1.1.3",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "anstream",
+    version = "0.6.17",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "anstyle",
+    version = "1.0.9",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "anstyle-parse",
+    version = "0.2.6",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "anstyle-query",
+    version = "1.1.2",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "anstyle-wincon",
+    version = "3.0.6",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "anyhow",
+    version = "1.0.91",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "assert_cmd",
+    version = "2.1.2",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "autocfg",
+    version = "1.4.0",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "bitflags",
+    version = "2.6.0",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "bstr",
+    version = "1.10.0",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "clap",
+    version = "4.5.20",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "clap_builder",
+    version = "4.5.20",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "clap_complete",
+    version = "4.5.55",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "clap_derive",
+    version = "4.5.18",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "clap_lex",
+    version = "0.7.2",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "colorchoice",
+    version = "1.0.3",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "const_format",
+    version = "0.2.33",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "const_format_proc_macros",
+    version = "0.2.33",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "diff",
+    version = "0.1.13",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "difflib",
+    version = "0.4.0",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "errno",
+    version = "0.3.9",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "float-cmp",
+    version = "0.9.0",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "heck",
+    version = "0.5.0",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "is_ci",
+    version = "1.2.0",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "is_terminal_polyfill",
+    version = "1.70.1",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "libc",
+    version = "0.2.161",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "linux-raw-sys",
+    version = "0.4.14",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "memchr",
+    version = "2.7.4",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "normalize-line-endings",
+    version = "0.3.0",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "num-traits",
+    version = "0.2.19",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "owo-colors",
+    version = "4.1.0",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "predicates",
+    version = "3.1.2",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "predicates-core",
+    version = "1.0.8",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "predicates-tree",
+    version = "1.0.11",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "pretty_assertions",
+    version = "1.4.1",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "proc-macro2",
+    version = "1.0.89",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "quote",
+    version = "1.0.37",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "regex",
+    version = "1.11.1",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "regex-automata",
+    version = "0.4.8",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "regex-syntax",
+    version = "0.8.5",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "rustix",
+    version = "0.38.38",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "serde",
+    version = "1.0.214",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "serde_derive",
+    version = "1.0.214",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "strsim",
+    version = "0.11.1",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "supports-color",
+    version = "3.0.1",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "syn",
+    version = "2.0.85",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "terminal_size",
+    version = "0.4.0",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "termtree",
+    version = "0.4.1",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "thiserror",
+    version = "1.0.65",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "thiserror-impl",
+    version = "1.0.65",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "unicode-ident",
+    version = "1.0.13",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "unicode-xid",
+    version = "0.2.6",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "utf8parse",
+    version = "0.2.2",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "wait-timeout",
+    version = "0.2.0",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "windows-sys",
+    version = "0.52.0",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "windows-sys",
+    version = "0.59.0",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "windows-targets",
+    version = "0.52.6",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "windows_aarch64_gnullvm",
+    version = "0.52.6",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "windows_aarch64_msvc",
+    version = "0.52.6",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "windows_i686_gnu",
+    version = "0.52.6",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "windows_i686_gnullvm",
+    version = "0.52.6",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "windows_i686_msvc",
+    version = "0.52.6",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "windows_x86_64_gnu",
+    version = "0.52.6",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "windows_x86_64_gnullvm",
+    version = "0.52.6",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "windows_x86_64_msvc",
+    version = "0.52.6",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+crate.annotation(
+    crate = "yansi",
+    version = "1.0.1",
+    additive_build_file_content = """exports_files(["Cargo.toml"]); filegroup(name = "vendor_tree", srcs = glob(["**"]), visibility = ["//visibility:public"])""",
+    repositories = ["hexyl_crates"],
+)
+
+use_repo(
+    crate,
+    "hexyl_crates",
+    "hexyl_crates__aho-corasick-1.1.3",
+    "hexyl_crates__anstream-0.6.17",
+    "hexyl_crates__anstyle-1.0.9",
+    "hexyl_crates__anstyle-parse-0.2.6",
+    "hexyl_crates__anstyle-query-1.1.2",
+    "hexyl_crates__anstyle-wincon-3.0.6",
+    "hexyl_crates__anyhow-1.0.91",
+    "hexyl_crates__assert_cmd-2.1.2",
+    "hexyl_crates__autocfg-1.4.0",
+    "hexyl_crates__bitflags-2.6.0",
+    "hexyl_crates__bstr-1.10.0",
+    "hexyl_crates__clap-4.5.20",
+    "hexyl_crates__clap_builder-4.5.20",
+    "hexyl_crates__clap_complete-4.5.55",
+    "hexyl_crates__clap_derive-4.5.18",
+    "hexyl_crates__clap_lex-0.7.2",
+    "hexyl_crates__colorchoice-1.0.3",
+    "hexyl_crates__const_format-0.2.33",
+    "hexyl_crates__const_format_proc_macros-0.2.33",
+    "hexyl_crates__diff-0.1.13",
+    "hexyl_crates__difflib-0.4.0",
+    "hexyl_crates__errno-0.3.9",
+    "hexyl_crates__float-cmp-0.9.0",
+    "hexyl_crates__heck-0.5.0",
+    "hexyl_crates__is_ci-1.2.0",
+    "hexyl_crates__is_terminal_polyfill-1.70.1",
+    "hexyl_crates__libc-0.2.161",
+    "hexyl_crates__linux-raw-sys-0.4.14",
+    "hexyl_crates__memchr-2.7.4",
+    "hexyl_crates__normalize-line-endings-0.3.0",
+    "hexyl_crates__num-traits-0.2.19",
+    "hexyl_crates__owo-colors-4.1.0",
+    "hexyl_crates__predicates-3.1.2",
+    "hexyl_crates__predicates-core-1.0.8",
+    "hexyl_crates__predicates-tree-1.0.11",
+    "hexyl_crates__pretty_assertions-1.4.1",
+    "hexyl_crates__proc-macro2-1.0.89",
+    "hexyl_crates__quote-1.0.37",
+    "hexyl_crates__regex-1.11.1",
+    "hexyl_crates__regex-automata-0.4.8",
+    "hexyl_crates__regex-syntax-0.8.5",
+    "hexyl_crates__rustix-0.38.38",
+    "hexyl_crates__serde-1.0.214",
+    "hexyl_crates__serde_derive-1.0.214",
+    "hexyl_crates__strsim-0.11.1",
+    "hexyl_crates__supports-color-3.0.1",
+    "hexyl_crates__syn-2.0.85",
+    "hexyl_crates__terminal_size-0.4.0",
+    "hexyl_crates__termtree-0.4.1",
+    "hexyl_crates__thiserror-1.0.65",
+    "hexyl_crates__thiserror-impl-1.0.65",
+    "hexyl_crates__unicode-ident-1.0.13",
+    "hexyl_crates__unicode-xid-0.2.6",
+    "hexyl_crates__utf8parse-0.2.2",
+    "hexyl_crates__wait-timeout-0.2.0",
+    "hexyl_crates__windows-sys-0.52.0",
+    "hexyl_crates__windows-sys-0.59.0",
+    "hexyl_crates__windows-targets-0.52.6",
+    "hexyl_crates__windows_aarch64_gnullvm-0.52.6",
+    "hexyl_crates__windows_aarch64_msvc-0.52.6",
+    "hexyl_crates__windows_i686_gnu-0.52.6",
+    "hexyl_crates__windows_i686_gnullvm-0.52.6",
+    "hexyl_crates__windows_i686_msvc-0.52.6",
+    "hexyl_crates__windows_x86_64_gnu-0.52.6",
+    "hexyl_crates__windows_x86_64_gnullvm-0.52.6",
+    "hexyl_crates__windows_x86_64_msvc-0.52.6",
+    "hexyl_crates__yansi-1.0.1",
+)
+
+crate.from_cargo(
+    name = "hexyl_crates",
+    cargo_lockfile = "@hexyl_src//:Cargo.lock",
+    manifests = ["@hexyl_src//:Cargo.toml"],
+)

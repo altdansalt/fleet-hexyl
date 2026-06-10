@@ -1,0 +1,1 @@
+tests/integration_tests.rs Bazel-side excluded: every test chdirs to tests/examples before spawning CARGO_BIN_EXE_hexyl, which is runfiles-relative under Bazel but absolute under Cargo.

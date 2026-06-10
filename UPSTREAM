@@ -1,0 +1,13 @@
+Project: hexyl
+Repository: https://github.com/sharkdp/hexyl
+Version: 0.17.0
+Source archive: https://github.com/sharkdp/hexyl/archive/refs/tags/v0.17.0.tar.gz
+Archive sha256: 72fa17397ad187eec6b295d02c7caabbb209a6e0d5706187b8a599bd5df8615e
+Release published: 2026-02-14
+Date pinned: 2026-06-10
+License: MIT OR Apache-2.0
+
+Rationale:
+hexyl is a small Rust/Cargo command-line tool with a real upstream `cargo test`
+suite and a release archive that includes Cargo.lock. It is a paved-path fleet
+port using the hello_build Cargo wrappers, rules_rust, and crate_universe.

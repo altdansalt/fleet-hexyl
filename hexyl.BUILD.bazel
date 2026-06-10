@@ -1,0 +1,148 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
+load("@hexyl_crates//:defs.bzl", "aliases", "all_crate_deps")
+
+HEXYL_RUNFILES_MANIFEST_DIR = "../+http_archive+hexyl_src"
+
+filegroup(
+    name = "tree",
+    srcs = glob(["**"]),
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "tests_tree",
+    srcs = glob(["tests/**"]),
+    visibility = ["//visibility:public"],
+)
+
+exports_files([
+    "Cargo.lock",
+    "Cargo.toml",
+])
+
+filegroup(
+    name = "test_examples",
+    srcs = glob(["tests/examples/**"]),
+    visibility = ["//visibility:public"],
+)
+
+rust_library(
+    name = "hexyl_lib",
+    srcs = glob(["src/**/*.rs"], exclude = [
+        "src/main.rs",
+        "src/tests.rs",
+    ]),
+    aliases = aliases(package_name = ""),
+    crate_name = "hexyl",
+    crate_root = "src/lib.rs",
+    edition = "2021",
+    rustc_env = {
+        "CARGO_PKG_NAME": "hexyl",
+        "CARGO_PKG_VERSION": "0.17.0",
+    },
+    visibility = ["//visibility:public"],
+    deps = all_crate_deps(
+        package_name = "",
+        normal = True,
+    ),
+)
+
+rust_binary(
+    name = "hexyl",
+    srcs = glob(["src/**/*.rs"]),
+    aliases = aliases(package_name = ""),
+    crate_name = "hexyl",
+    crate_root = "src/main.rs",
+    edition = "2021",
+    proc_macro_deps = all_crate_deps(
+        package_name = "",
+        proc_macro = True,
+    ),
+    rustc_env = {
+        "CARGO_BIN_NAME": "hexyl",
+        "CARGO_PKG_NAME": "hexyl",
+        "CARGO_PKG_VERSION": "0.17.0",
+    },
+    visibility = ["//visibility:public"],
+    deps = [
+        ":hexyl_lib",
+    ] + all_crate_deps(
+        package_name = "",
+        normal = True,
+    ),
+)
+
+rust_test(
+    name = "hexyl_lib_unit_test",
+    crate = ":hexyl_lib",
+    visibility = ["//visibility:public"],
+    deps = all_crate_deps(
+        package_name = "",
+        normal_dev = True,
+    ) + all_crate_deps(
+        package_name = "",
+        normal = True,
+    ),
+)
+
+rust_test(
+    name = "hexyl_bin_unit_test",
+    srcs = glob(["src/**/*.rs"]),
+    aliases = aliases(package_name = ""),
+    crate_name = "hexyl",
+    crate_root = "src/main.rs",
+    data = [":hexyl"],
+    edition = "2021",
+    proc_macro_deps = all_crate_deps(
+        package_name = "",
+        proc_macro = True,
+        proc_macro_dev = True,
+    ),
+    rustc_env = {
+        "CARGO_BIN_EXE_hexyl": "$(rootpath :hexyl)",
+        "CARGO_BIN_NAME": "hexyl",
+        "CARGO_MANIFEST_DIR": HEXYL_RUNFILES_MANIFEST_DIR,
+        "CARGO_PKG_NAME": "hexyl",
+        "CARGO_PKG_VERSION": "0.17.0",
+    },
+    visibility = ["//visibility:public"],
+    deps = [
+        ":hexyl_lib",
+    ] + all_crate_deps(
+        package_name = "",
+        normal_dev = True,
+    ) + all_crate_deps(
+        package_name = "",
+        normal = True,
+    ),
+)
+
+rust_test(
+    name = "integration_tests_test",
+    srcs = ["tests/integration_tests.rs"],
+    aliases = aliases(package_name = ""),
+    data = [
+        ":hexyl",
+        ":test_examples",
+    ],
+    proc_macro_deps = all_crate_deps(
+        package_name = "",
+        proc_macro_dev = True,
+    ),
+    rustc_env = {
+        "CARGO_BIN_EXE_hexyl": "$(rootpath :hexyl)",
+        "CARGO_MANIFEST_DIR": HEXYL_RUNFILES_MANIFEST_DIR,
+        "CARGO_PKG_NAME": "hexyl",
+        "CARGO_PKG_VERSION": "0.17.0",
+    },
+    visibility = ["//visibility:public"],
+    deps = [
+        ":hexyl_lib",
+    ] + all_crate_deps(
+        package_name = "",
+        normal_dev = True,
+    ) + all_crate_deps(
+        package_name = "",
+        normal = True,
+    ),
+)
