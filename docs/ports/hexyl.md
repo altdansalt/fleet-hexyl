@@ -22,3 +22,19 @@ Residue:
 - The port does not add generic hello_build wrappers; it stays on the existing paved Cargo path.
 - A generic absolute `CARGO_BIN_EXE_*` helper for chdir-heavy Rust integration tests would let this port restore Bazel-side integration coverage without patching upstream sources.
 - Regenerate `MODULE.bazel` crate annotations and `vendor_crates.bzl` after any upstream version or lockfile change.
+
+## Review (Claude, 2026-06-10, adversarial pass)
+
+- No defects found. Verified hands-on: legacy_test runs the full upstream
+  suite offline (10 lib + 5 bin units + 41 integration tests); the
+  Bazel-side unit targets count 15 real tests (not vacuous); the
+  inventory goes red when the exclusion is removed; the README states the
+  Bazel-side coverage asymmetry plainly.
+- The whole-file integration exclusion is structurally true: every test
+  goes through a helper that chdirs to tests/examples before spawning the
+  compile-time `cargo_bin!` path. Same class as rmux's per-test skips,
+  concentrated by upstream's helper design.
+- Harvested to hello-build backlog: (a) a generic absolute-CARGO_BIN_EXE
+  capability for chdir-heavy Rust integration suites — named by two ports
+  now; (b) the inventory cannot express per-side wiring (this file is
+  "excluded" yet runs in legacy_test).
